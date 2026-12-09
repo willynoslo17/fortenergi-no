@@ -53,7 +53,7 @@
   /* 2026-12-08: Willy approved publishing Fortenergi's 19 EU-printed Printify products with the store's own design, INCLUDING the mugs. Printify is on, but only for the ids in PRINTIFY_ALLOW. */
   const SOURCE_ORDER = ["cj", "printify"];
   /* Explicit allow-list (08.12): EU print location only (Germany / Czech Republic). Any other Printify item (e.g. unpriced rows) stays invisible. */
-  const PRINTIFY_ALLOW = new Set(["pfy-fitness-mug-std", "pfy-fitness-mug-eu", "pfy-fitness-tote", "pfy-fitness-poster-art", "pfy-fitness-poster-type", "pfy-fitness-journal", "pfy-fitness-sticker", "pfy-fitness-tee-black-s", "pfy-fitness-tee-black-m", "pfy-fitness-tee-black-l", "pfy-fitness-tee-black-xl", "pfy-fitness-hoodie-black-s", "pfy-fitness-hoodie-black-m", "pfy-fitness-hoodie-black-l", "pfy-fitness-hoodie-black-xl", "pfy-fitness-crew-grey-s", "pfy-fitness-crew-grey-m", "pfy-fitness-crew-grey-l", "pfy-fitness-crew-grey-xl"]);
+  const PRINTIFY_ALLOW = new Set(["pfy-suv-fortenergi-alpaca-alce-1016", "pfy-suv-fortenergi-alpaca-alce-145-s", "pfy-suv-fortenergi-alpaca-alce-145-m", "pfy-suv-fortenergi-alpaca-alce-145-l", "pfy-suv-fortenergi-alpaca-alce-145-xl", "pfy-suv-fortenergi-alpaca-alce-441", "pfy-suv-fortenergi-alpaca-alce-443", "pfy-suv-fortenergi-alpaca-alce-475", "pfy-suv-fortenergi-alpaca-alce-476", "pfy-suv-fortenergi-alpaca-alce-49-s", "pfy-suv-fortenergi-alpaca-alce-49-m", "pfy-suv-fortenergi-alpaca-alce-49-l", "pfy-suv-fortenergi-alpaca-alce-49-xl", "pfy-suv-fortenergi-alpaca-alce-731", "pfy-suv-fortenergi-alpaca-alce-77-s", "pfy-suv-fortenergi-alpaca-alce-77-m", "pfy-suv-fortenergi-alpaca-alce-77-l", "pfy-suv-fortenergi-alpaca-alce-77-xl", "pfy-suv-fortenergi-troll-1016", "pfy-suv-fortenergi-troll-145-s", "pfy-suv-fortenergi-troll-145-m", "pfy-suv-fortenergi-troll-145-l", "pfy-suv-fortenergi-troll-145-xl", "pfy-suv-fortenergi-troll-441", "pfy-suv-fortenergi-troll-443", "pfy-suv-fortenergi-troll-475", "pfy-suv-fortenergi-troll-476", "pfy-suv-fortenergi-troll-49-s", "pfy-suv-fortenergi-troll-49-m", "pfy-suv-fortenergi-troll-49-l", "pfy-suv-fortenergi-troll-49-xl", "pfy-suv-fortenergi-troll-731", "pfy-suv-fortenergi-troll-77-s", "pfy-suv-fortenergi-troll-77-m", "pfy-suv-fortenergi-troll-77-l", "pfy-suv-fortenergi-troll-77-xl", "pfy-suv-fortenergi-vicuna-reno-1016", "pfy-suv-fortenergi-vicuna-reno-145-s", "pfy-suv-fortenergi-vicuna-reno-145-m", "pfy-suv-fortenergi-vicuna-reno-145-l", "pfy-suv-fortenergi-vicuna-reno-145-xl", "pfy-suv-fortenergi-vicuna-reno-441", "pfy-suv-fortenergi-vicuna-reno-443", "pfy-suv-fortenergi-vicuna-reno-475", "pfy-suv-fortenergi-vicuna-reno-476", "pfy-suv-fortenergi-vicuna-reno-731", "pfy-suv-fortenergi-vicuna-reno-77-s", "pfy-suv-fortenergi-vicuna-reno-77-m", "pfy-suv-fortenergi-vicuna-reno-77-l", "pfy-suv-fortenergi-vicuna-reno-77-xl", "pfy-fitness-mug-std", "pfy-fitness-mug-eu", "pfy-fitness-tote", "pfy-fitness-poster-art", "pfy-fitness-poster-type", "pfy-fitness-journal", "pfy-fitness-sticker", "pfy-fitness-tee-black-s", "pfy-fitness-tee-black-m", "pfy-fitness-tee-black-l", "pfy-fitness-tee-black-xl", "pfy-fitness-hoodie-black-s", "pfy-fitness-hoodie-black-m", "pfy-fitness-hoodie-black-l", "pfy-fitness-hoodie-black-xl", "pfy-fitness-crew-grey-s", "pfy-fitness-crew-grey-m", "pfy-fitness-crew-grey-l", "pfy-fitness-crew-grey-xl"]);
   const PRINTIFY_EU_ORIGINS = new Set(["Germany", "Czech Republic"]);
   function printifyAllowed(item) { return Boolean(item) && PRINTIFY_ALLOW.has(String(item.id)) && PRINTIFY_EU_ORIGINS.has(String(item.origin || "")); }
   /** Customer-facing (Norwegian) names for supplier category values. Per-store overrides: config.catMap. */
@@ -122,6 +122,7 @@
     };
     if (item.printifyProductId) out.printifyProductId = item.printifyProductId;
     if (item.printifyVariantId) out.printifyVariantId = item.printifyVariantId;
+    if (item.printifyProductId && item.size) out.size = String(item.size); /* one card per garment: size is a choice */
     if (item.printfulProductId) out.printfulProductId = item.printfulProductId;
     if (item.gelatoProductUid) out.gelatoProductUid = item.gelatoProductUid;
     if (item.printfulSyncVariantId) out.printfulSyncVariantId = String(item.printfulSyncVariantId);
@@ -202,20 +203,20 @@
     let apiItems = await loadApiProducts(ENDPOINTS[provider] + "?q=" + q, BACKGROUND_SOURCES.includes(provider) ? BACKGROUND_TIMEOUT_MS : SOURCE_TIMEOUT_MS);
     if (provider === "printify") apiItems = apiItems.filter(printifyAllowed); // only the approved EU-printed products
     if (apiItems.length) {
-      return apiItems.map((item, index) => curated({ ...item, provider }, index, category, provider)).filter(item => item.base > 0).slice(0, 50);
+      return apiItems.map((item, index) => curated({ ...item, provider }, index, category, provider)).filter(item => item.base > 0).slice(0, 400);
     }
     // Printify may still use curated selected JSON. Gelato/Printful NEVER use *-selected clones.
     if (provider === "printify") {
       const selected = (await loadJson(LOCAL_FILES.printify)).filter(printifyAllowed);
       if (selected.length) {
-        return selected.map((item, index) => curated(item, index, category, provider)).filter(item => item.base > 0).slice(0, 50);
+        return selected.map((item, index) => curated(item, index, category, provider)).filter(item => item.base > 0).slice(0, 400);
       }
       const fallback = (await loadJson(LOCAL_FILES.printifyFallback)).filter(printifyAllowed);
-      return fallback.map((item, index) => curated(item, index, category, provider)).filter(item => item.base > 0).slice(0, 50);
+      return fallback.map((item, index) => curated(item, index, category, provider)).filter(item => item.base > 0).slice(0, 400);
     }
     // Empty local fallback only (never gelato-selected / printful-selected)
     const localItems = await loadJson(LOCAL_FILES[provider]);
-    return localItems.map((item, index) => curated(item, index, category, provider)).filter(item => item.base > 0).slice(0, 50);
+    return localItems.map((item, index) => curated(item, index, category, provider)).filter(item => item.base > 0).slice(0, 400);
   }
 
   /* Cart rendering looks items up with list.find(), so find() on the storefront list also searches every
@@ -267,7 +268,7 @@
   /* Storefront rule (owner, 2026-10-02): every product that has an image is shown. */
   /* 2026-10-31 (sincert): only products with a confirmed certificate are shown. Restore with restaurar_por_sku.py. */
   const NORDIC_CERT_ONLY = true;
-  const NORDIC_CERTIFIED = new Set(["2507250905281625700", "CJJT243974401AZ", "2506261022551606100", "CJYD241219506FU", "2502160901541603100", "CJJT229298101AZ", "2512250937301609600", "CJYD269090201AZ", "2408270811351628200", "CJJT212146901AZ", "2508070130131611700", "CJYD244971602BY", "2512110525031630900", "CJYD263966601AZ", "1412656563163893760", "CJAM120436003CX", "1498840760773120000", "CJJT142759001AZ", "2409020544471625200", "CJYD212606902BY", "14125713896160344191", "14217848309864115509", "15353098880831358998", "15553492924391119790", "16347759645271720036", "16577629267177793710", "22235568980005109206", "23800492053732147013", "23996979998415068079", "28303434577016469179", "28708189017336284488", "30025690550164384934", "30156450233022293956", "30548429505119010505", "59295934360421141992", "62585772243195564409", "85526642805196345821", "pfy-fitness-crew-grey-l", "pfy-fitness-crew-grey-m", "pfy-fitness-crew-grey-s", "pfy-fitness-crew-grey-xl", "pfy-fitness-hoodie-black-l", "pfy-fitness-hoodie-black-m", "pfy-fitness-hoodie-black-s", "pfy-fitness-hoodie-black-xl", "pfy-fitness-journal", "pfy-fitness-poster-art", "pfy-fitness-poster-type", "pfy-fitness-sticker", "pfy-fitness-tee-black-l", "pfy-fitness-tee-black-m", "pfy-fitness-tee-black-s", "pfy-fitness-tee-black-xl", "pfy-fitness-tote", "pfy-fitness-mug-std", "pfy-fitness-mug-eu"]);
+  const NORDIC_CERTIFIED = new Set(["pfy-suv-fortenergi-alpaca-alce-1016", "pfy-suv-fortenergi-alpaca-alce-145-s", "pfy-suv-fortenergi-alpaca-alce-145-m", "pfy-suv-fortenergi-alpaca-alce-145-l", "pfy-suv-fortenergi-alpaca-alce-145-xl", "pfy-suv-fortenergi-alpaca-alce-441", "pfy-suv-fortenergi-alpaca-alce-443", "pfy-suv-fortenergi-alpaca-alce-475", "pfy-suv-fortenergi-alpaca-alce-476", "pfy-suv-fortenergi-alpaca-alce-49-s", "pfy-suv-fortenergi-alpaca-alce-49-m", "pfy-suv-fortenergi-alpaca-alce-49-l", "pfy-suv-fortenergi-alpaca-alce-49-xl", "pfy-suv-fortenergi-alpaca-alce-731", "pfy-suv-fortenergi-alpaca-alce-77-s", "pfy-suv-fortenergi-alpaca-alce-77-m", "pfy-suv-fortenergi-alpaca-alce-77-l", "pfy-suv-fortenergi-alpaca-alce-77-xl", "pfy-suv-fortenergi-troll-1016", "pfy-suv-fortenergi-troll-145-s", "pfy-suv-fortenergi-troll-145-m", "pfy-suv-fortenergi-troll-145-l", "pfy-suv-fortenergi-troll-145-xl", "pfy-suv-fortenergi-troll-441", "pfy-suv-fortenergi-troll-443", "pfy-suv-fortenergi-troll-475", "pfy-suv-fortenergi-troll-476", "pfy-suv-fortenergi-troll-49-s", "pfy-suv-fortenergi-troll-49-m", "pfy-suv-fortenergi-troll-49-l", "pfy-suv-fortenergi-troll-49-xl", "pfy-suv-fortenergi-troll-731", "pfy-suv-fortenergi-troll-77-s", "pfy-suv-fortenergi-troll-77-m", "pfy-suv-fortenergi-troll-77-l", "pfy-suv-fortenergi-troll-77-xl", "pfy-suv-fortenergi-vicuna-reno-1016", "pfy-suv-fortenergi-vicuna-reno-145-s", "pfy-suv-fortenergi-vicuna-reno-145-m", "pfy-suv-fortenergi-vicuna-reno-145-l", "pfy-suv-fortenergi-vicuna-reno-145-xl", "pfy-suv-fortenergi-vicuna-reno-441", "pfy-suv-fortenergi-vicuna-reno-443", "pfy-suv-fortenergi-vicuna-reno-475", "pfy-suv-fortenergi-vicuna-reno-476", "pfy-suv-fortenergi-vicuna-reno-731", "pfy-suv-fortenergi-vicuna-reno-77-s", "pfy-suv-fortenergi-vicuna-reno-77-m", "pfy-suv-fortenergi-vicuna-reno-77-l", "pfy-suv-fortenergi-vicuna-reno-77-xl", "2507250905281625700", "CJJT243974401AZ", "2506261022551606100", "CJYD241219506FU", "2502160901541603100", "CJJT229298101AZ", "2512250937301609600", "CJYD269090201AZ", "2408270811351628200", "CJJT212146901AZ", "2508070130131611700", "CJYD244971602BY", "2512110525031630900", "CJYD263966601AZ", "1412656563163893760", "CJAM120436003CX", "1498840760773120000", "CJJT142759001AZ", "2409020544471625200", "CJYD212606902BY", "14125713896160344191", "14217848309864115509", "15353098880831358998", "15553492924391119790", "16347759645271720036", "16577629267177793710", "22235568980005109206", "23800492053732147013", "23996979998415068079", "28303434577016469179", "28708189017336284488", "30025690550164384934", "30156450233022293956", "30548429505119010505", "59295934360421141992", "62585772243195564409", "85526642805196345821", "pfy-fitness-crew-grey-l", "pfy-fitness-crew-grey-m", "pfy-fitness-crew-grey-s", "pfy-fitness-crew-grey-xl", "pfy-fitness-hoodie-black-l", "pfy-fitness-hoodie-black-m", "pfy-fitness-hoodie-black-s", "pfy-fitness-hoodie-black-xl", "pfy-fitness-journal", "pfy-fitness-poster-art", "pfy-fitness-poster-type", "pfy-fitness-sticker", "pfy-fitness-tee-black-l", "pfy-fitness-tee-black-m", "pfy-fitness-tee-black-s", "pfy-fitness-tee-black-xl", "pfy-fitness-tote", "pfy-fitness-mug-std", "pfy-fitness-mug-eu"]);
   function certified(item) { return !NORDIC_CERT_ONLY || [item.externalId, item.cjPid, item.id, item.sku].some(v => v != null && NORDIC_CERTIFIED.has(String(v))); }
   function storefrontItem() {
     return item => Boolean(item && item.image && certified(item));
@@ -285,6 +286,68 @@
         out.push(item);
       });
     });
+    return groupPrintifySizes(out);
+  }
+
+  /* 2026-12-09 (Willy): one card per Printify garment. Printify rows are one per size (same printifyProductId, own
+     printifyVariantId + signed quote). They are shown as ONE grid card; printify-sizes.js lets the customer choose
+     size (and colour, if the same product has several) and puts the chosen size row itself in the cart, so checkout
+     still sends that size's own variant and quote. The card has no quote of its own and can never be checked out. */
+  const PFY_CARD_BASE = 6000000000000000;
+  function pfyCardId(pid) { let h = 2166136261; const t = String(pid); for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return PFY_CARD_BASE + h; }
+  function pfySplit(name) {
+    const noSize = String(name || "").replace(/\s+·\s+[^·]+$/, "");
+    const at = noSize.lastIndexOf(" – ");
+    return at > 0 ? { base: noSize.slice(0, at), color: noSize.slice(at + 3), noSize } : { base: noSize, color: "", noSize };
+  }
+  window.nordicPrintifyGroups = {};
+  function groupPrintifySizes(list) {
+    const byPid = new Map();
+    list.forEach(item => {
+      if (item && item.provider === "printify" && item.printifyProductId && item.size) {
+        if (!byPid.has(item.printifyProductId)) byPid.set(item.printifyProductId, []);
+        byPid.get(item.printifyProductId).push(item);
+      }
+    });
+    const groups = {};
+    const cardFor = new Map();
+    byPid.forEach((rows, pid) => {
+      if (rows.length < 2) return;
+      rows.forEach(r => { r.pfsColor = pfySplit(r.name).color; });
+      const colors = [];
+      rows.forEach(r => { if (!colors.includes(r.pfsColor)) colors.push(r.pfsColor); });
+      const first = rows[0];
+      const parts = pfySplit(first.name);
+      const id = pfyCardId(pid);
+      const card = { ...first, id, name: colors.length > 1 ? parts.base : parts.noSize, quote: "", externalId: "pfy-card:" + pid, sku: "", size: "", pfyCard: true };
+      groups[String(id)] = { id, pid, name: card.name, image: first.image, colors, rows };
+      cardFor.set(pid, card);
+    });
+    window.nordicPrintifyGroups = groups;
+    if (!cardFor.size) return list;
+    const out = [];
+    const placed = new Set();
+    list.forEach(item => {
+      const card = item && item.provider === "printify" && item.size ? cardFor.get(item.printifyProductId) : null;
+      if (!card) { out.push(item); return; }
+      if (placed.has(card.id)) return;
+      placed.add(card.id);
+      out.push(card);
+    });
+    /* add(cardId) from any other code path opens the size chooser instead of adding the card. */
+    try {
+      if (typeof add === "function" && !add.pfyWrapped) {
+        const nativeAdd = add;
+        const wrapped = function (id) {
+          if (window.nordicPrintifyGroups[String(id)] && typeof window.nordicOpenSizePicker === "function") return window.nordicOpenSizePicker(id, { mode: "add" });
+          if (window.nordicPrintifyGroups[String(id)]) return; /* never put the card itself in the cart */
+          return nativeAdd.apply(this, arguments);
+        };
+        wrapped.pfyWrapped = true;
+        window.nordicPrintifyNativeAdd = nativeAdd;
+        window.add = wrapped;
+      }
+    } catch (_) {}
     return out;
   }
 
