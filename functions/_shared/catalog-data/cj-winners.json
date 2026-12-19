@@ -39,6 +39,13 @@
     "compression sleeve"
   ],
   "pids": [
+    "16A32C7A-7B78-4F11-A20E-C902A593A2AA",
+    "F1B26962-F15C-41B6-A6BB-438B9FB64108",
+    "57ABED3A-819B-4E4D-A892-862DC3731868",
+    "076AEC91-B168-4EFC-9E38-21C4C8670366",
+    "1568108965530587136",
+    "0C0F1112-AA16-4AF9-83A9-69B607179034",
+    "1404273426855759872",
     "2409020544471625200",
     "1498840760773120000",
     "1412656563163893760",
@@ -213,6 +220,83 @@
   "exclude": "\\b(usb|electric\\w*|rechargeable|led|leds|smart|automatic|wireless|battery|batteries|charging|charger|bluetooth|gps|camera|ultrasonic|laser|lamp|lights?|light-up|luminous|glowing|heated|heating|heater|fan|vacuum|power bank|speaker|sensor|solar|digital|display|remote|motor|timer|projector|clock|plug|socket|volt|12v|24v|ems|vibrat\\w*|massage gun|percussion)\\b|\\b(pets?|dogs?|cats?|baby|kids?|children|toddler|sexy|lingerie|knife|knives|gun|tactical|military|police)\\b",
   "products": [
     {
+      "id": "16A32C7A-7B78-4F11-A20E-C902A593A2AA",
+      "sku": "CJYDQTJM00978",
+      "name": "Trenings- og yogamatte med godt grep",
+      "nameEn": "Fitness yoga mat",
+      "category": "fitness",
+      "image": "https://oss-cf.cjdropshipping.com/product/2025/02/10/08/6d42ad8e-2005-4b72-ae87-593961a9a611_fine.jpeg",
+      "supplierPriceMaxUsd": 18.32,
+      "keyword": "yoga mat",
+      "description": "Komfortabel yogamatte med stabil overflate til yoga, pilates, tøying og hjemmetrening."
+    },
+    {
+      "id": "F1B26962-F15C-41B6-A6BB-438B9FB64108",
+      "sku": "CJYDQTJM00353",
+      "name": "Treningsstrikker for yoga og styrke",
+      "nameEn": "Yoga Resistance Rubber Bands Indoor Outdoor Fitness Equipment 0.35mm-1.1mm Pilates Sport Training Workout Elastic Bands",
+      "category": "fitness",
+      "image": "https://oss-cf.cjdropshipping.com/product/2025/06/16/05/99ba263f-cac5-4cff-89f1-f379218113e7.jpg",
+      "supplierPriceMaxUsd": 3.4,
+      "keyword": "resistance bands",
+      "description": "Elastiske treningsbånd i ulike motstandsnivåer for oppvarming, styrke, mobilitet og pilates."
+    },
+    {
+      "id": "57ABED3A-819B-4E4D-A892-862DC3731868",
+      "sku": "CJNSFJST00093",
+      "name": "Halvfinger treningshansker",
+      "nameEn": "Half finger gym gloves",
+      "category": "fitness",
+      "image": "https://cf.cjdropshipping.com/20190819/785957618730.png",
+      "supplierPriceMaxUsd": 2.7,
+      "keyword": "gym gloves",
+      "description": "Pustende treningshansker uten fingertupper som beskytter håndflatene og gir sikkert grep under styrketrening."
+    },
+    {
+      "id": "076AEC91-B168-4EFC-9E38-21C4C8670366",
+      "sku": "CJYDQTJM00076",
+      "name": "Skumrulle for yoga og restitusjon",
+      "nameEn": "Yoga Foam Roller",
+      "category": "fitness",
+      "image": "https://cf.cjdropshipping.com/15312384/8687772639.png",
+      "supplierPriceMaxUsd": 8.91,
+      "keyword": "foam roller",
+      "description": "Fast og skånsom foam roller for egenmassasje, mobilitetstrening og restitusjon etter økt."
+    },
+    {
+      "id": "1568108965530587136",
+      "sku": "CJNS1559965",
+      "name": "Vanntett trenings- og helgebag",
+      "nameEn": "Fitness Sports Travel Bag Waterproof Duffel Weekender Bag For Women And Men Swim Gym Sholder Bag",
+      "category": "fitness",
+      "image": "https://cf.cjdropshipping.com/77ade8a3-4c6c-414b-b3e2-7daa3ca03035.jpg",
+      "supplierPriceMaxUsd": 5.14,
+      "keyword": "sports travel bag",
+      "description": "Romslig og vannavstøtende sportsbag som passer perfekt til treningssenter, svømming og helgetur."
+    },
+    {
+      "id": "0C0F1112-AA16-4AF9-83A9-69B607179034",
+      "sku": "CJJJJFMJ00021",
+      "name": "Avkjølende mikrofiberhåndkle til trening",
+      "nameEn": "Sports Towel Physical Cooling Microfiber Instant Cool Ice Face Towels For Gym Swimming Yoga Running Cycling Quick Drying Towel",
+      "category": "fitness",
+      "image": "https://oss-cf.cjdropshipping.com/product/2025/06/16/05/4f271b68-adf5-4ab5-b1e4-004f703a0fb0.jpg",
+      "supplierPriceMaxUsd": 6.03,
+      "keyword": "sports towel",
+      "description": "Hurtigtørkende og lett treningshåndkle i mikrofiber som gir behagelig avkjøling på varme økter."
+    },
+    {
+      "id": "1404273426855759872",
+      "sku": "CJJT1172973",
+      "name": "Hoppetau med stålvire for kondisjon",
+      "nameEn": "Skipping Rope, Steel Rope Racing Skipping Rope, Fitness Sports Skipping Rope",
+      "category": "fitness",
+      "image": "https://cf.cjdropshipping.com/1623639787051.jpg",
+      "supplierPriceMaxUsd": 1.33,
+      "keyword": "skipping rope",
+      "description": "Raskt og slitesterkt hoppetau med stålvire for effektiv kondisjonstrening inne og ute."
+    },
+    {
       "id": "1426057164740497408",
       "sku": "CJJM1250164",
       "name": "Lange treningsstrikker i stoff – hjelp til pull-ups",
@@ -259,7 +343,7 @@
       "nameEn": "Resistance Bands Set 7 Piece Exercise Band Portable Home Gym",
       "category": "fitness",
       "image": "https://cf.cjdropshipping.com/30b683c8-9ad0-4640-be94-bcb5d4bba111.jpg",
-      "supplierPriceMaxUsd": 37.0,
+      "supplierPriceMaxUsd": 37,
       "keyword": "fortenergi-vinnere"
     },
     {
@@ -629,7 +713,7 @@
       "nameEn": "Multifunctional Whole Body Core Muscle Training Double-wheel AB Roller",
       "category": "fitness",
       "image": "https://cf.cjdropshipping.com/e37617c5-6cda-4bb2-9dc0-5ecedd8decc7.jpg",
-      "supplierPriceMaxUsd": 7.0,
+      "supplierPriceMaxUsd": 7,
       "keyword": "fortenergi-vinnere"
     },
     {
@@ -819,7 +903,7 @@
       "nameEn": "Gloves With Wrist Wrap Fitness Workout Wrist Wrap Men",
       "category": "fitness",
       "image": "https://cf.cjdropshipping.com/1623121202062.jpg",
-      "supplierPriceMaxUsd": 7.0,
+      "supplierPriceMaxUsd": 7,
       "keyword": "fortenergi-vinnere"
     },
     {
@@ -879,7 +963,7 @@
       "nameEn": "Leather Weight Lifting Belt with Chain Ring Power Training",
       "category": "fitness",
       "image": "https://cf.cjdropshipping.com/20200907/3286982502675.jpg",
-      "supplierPriceMaxUsd": 7.0,
+      "supplierPriceMaxUsd": 7,
       "keyword": "fortenergi-vinnere"
     },
     {
@@ -1429,7 +1513,7 @@
       "nameEn": "Microfiber beach towel",
       "category": "fitness",
       "image": "https://cf.cjdropshipping.com/15907680/3077021945340.jpg",
-      "supplierPriceMaxUsd": 7.0,
+      "supplierPriceMaxUsd": 7,
       "keyword": "fortenergi-vinnere"
     },
     {
@@ -1589,7 +1673,7 @@
       "nameEn": " Long Tube Thickened Hiking Socks Men's Warm Equipment Quick-Drying Socks",
       "category": "fitness",
       "image": "https://cf.cjdropshipping.com/1615693145370.jpg",
-      "supplierPriceMaxUsd": 7.0,
+      "supplierPriceMaxUsd": 7,
       "keyword": "fortenergi-vinnere"
     },
     {
