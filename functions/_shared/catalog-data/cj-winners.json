@@ -39,6 +39,13 @@
     "compression sleeve"
   ],
   "pids": [
+    "155159E9-2F95-4D47-BC60-D1D15764670E",
+    "1357565468990377984",
+    "81C6A27F-A06D-4C22-BB40-840578FC6DFD",
+    "2501030624321600500",
+    "1574309307528138752",
+    "2410150955481604000",
+    "7C41B9C7-5B4C-45E0-AD05-CF9B528ECE8B",
     "16A32C7A-7B78-4F11-A20E-C902A593A2AA",
     "F1B26962-F15C-41B6-A6BB-438B9FB64108",
     "57ABED3A-819B-4E4D-A892-862DC3731868",
@@ -219,6 +226,76 @@
   "include": "\\b(fitness|gym|yoga|pilates|workout|exercise|training|trainer|sports?|running|runner|jogging|marathon|hiking|camping|camp|outdoor|trekking|mountaineering|climbing|resistance|bands?|dumbbells?|kettlebells?|jump ropes?|skipping|foam rollers?|rollers?|massage ball|bottles?|shaker|backpacks?|rucksack|hammocks?|towels?|gaiters?|headbands?|sweatbands?|poncho|blanket|socks|base layer|leggings|gloves|belt|armband|reflective|dry bag|cookware|pot|grip|ab wheel|push ?up)\\b",
   "exclude": "\\b(usb|electric\\w*|rechargeable|led|leds|smart|automatic|wireless|battery|batteries|charging|charger|bluetooth|gps|camera|ultrasonic|laser|lamp|lights?|light-up|luminous|glowing|heated|heating|heater|fan|vacuum|power bank|speaker|sensor|solar|digital|display|remote|motor|timer|projector|clock|plug|socket|volt|12v|24v|ems|vibrat\\w*|massage gun|percussion)\\b|\\b(pets?|dogs?|cats?|baby|kids?|children|toddler|sexy|lingerie|knife|knives|gun|tactical|military|police)\\b",
   "products": [
+    {
+      "id": "155159E9-2F95-4D47-BC60-D1D15764670E",
+      "sku": "CJNSFJST00012",
+      "name": "Vektløfterhansker for trening",
+      "nameEn": "Unisex Tactical Weight Lifting Gym Gloves",
+      "category": "fitness",
+      "image": "https://cf.cjdropshipping.com/f6dc2200-ff3d-4cd1-86fd-e9ca241d09ef.jpg",
+      "supplierPriceMaxUsd": 3.26,
+      "keyword": "cj-batch2-no-cert"
+    },
+    {
+      "id": "1357565468990377984",
+      "sku": "CJJT1006966",
+      "name": "Hoppetau med stålvaiere",
+      "nameEn": "Jump Rope Fitness Wire Rope Weight Loss Equipment",
+      "category": "fitness",
+      "image": "https://cf.cjdropshipping.com/1612503533041.jpg",
+      "supplierPriceMaxUsd": 0.86,
+      "keyword": "cj-batch2-no-cert"
+    },
+    {
+      "id": "81C6A27F-A06D-4C22-BB40-840578FC6DFD",
+      "sku": "CJYDQTJM00231",
+      "name": "Treningsstrikker i lateks med håndtak",
+      "nameEn": "Latex Resistance Bands Workout Exercise Yoga Crossfit Fitness Tubes Pull Rope Fitness Exercise Equipment Tool",
+      "category": "fitness",
+      "image": "https://cf.cjdropshipping.com/20190820/240605597008.png",
+      "supplierPriceMaxUsd": 0.9,
+      "keyword": "cj-batch2-no-cert"
+    },
+    {
+      "id": "2501030624321600500",
+      "sku": "CJYD2260019",
+      "name": "Skumrulle i EVA for restitusjon",
+      "nameEn": "EVA Foam Roller Fitness Body Foam Roller",
+      "category": "fitness",
+      "image": "https://oss-cf.cjdropshipping.com/product/2025/01/03/06/4b4ce511-365f-4853-8864-3e0588c0eb8c.jpg",
+      "supplierPriceMaxUsd": 1.45,
+      "keyword": "cj-batch2-no-cert"
+    },
+    {
+      "id": "1574309307528138752",
+      "sku": "CJNS1572882",
+      "name": "Sammenleggbar trenings- og reisebag",
+      "nameEn": "Foldable Travel Duffel Bags Sports Gym Tote Bag Women",
+      "category": "fitness",
+      "image": "https://cf.cjdropshipping.com/66a0ede0-2a81-4850-93c7-8bab9a2ceda8.jpg",
+      "supplierPriceMaxUsd": 6.15,
+      "keyword": "cj-batch2-no-cert"
+    },
+    {
+      "id": "2410150955481604000",
+      "sku": "CJYD2160657",
+      "name": "Ankelstropper med treningsstrikk",
+      "nameEn": "Ankle Strap Resistance Bands Hip Leg Strength Pull Rope Fitness Elastic Training Home Yoga Pilate Crossfit Workout Gym Equipment",
+      "category": "fitness",
+      "image": "https://oss-cf.cjdropshipping.com/product/2024/10/15/09/a4e6ccb2-08fe-4245-8498-b19f0b815f2f_trans.jpeg",
+      "supplierPriceMaxUsd": 0.7,
+      "keyword": "cj-batch2-no-cert"
+    },
+    {
+      "id": "7C41B9C7-5B4C-45E0-AD05-CF9B528ECE8B",
+      "sku": "CJJJJFMJ00270",
+      "name": "Avkjølende treningshåndkle i mikrofiber",
+      "nameEn": "Sports Cooling Towels Cooling Towels, Cool Towel, Soft Breathable Chilly Towel, Microfiber Ice Cold Towel For Yoga, Golf, Gym, Camping, Running, Fitness, Workout & More Activities",
+      "category": "fitness",
+      "image": "https://cf.cjdropshipping.com/f0995a6d-de44-438a-b21b-a48b13a99250.jpg",
+      "supplierPriceMaxUsd": 6.42,
+      "keyword": "cj-batch2-no-cert"
+    },
     {
       "id": "16A32C7A-7B78-4F11-A20E-C902A593A2AA",
       "sku": "CJYDQTJM00978",
